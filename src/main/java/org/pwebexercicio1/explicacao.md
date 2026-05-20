@@ -1,6 +1,8 @@
-# Explicação - Exercício 1
+# Explicação
 
-## O código faz o seguinte:
+## Exercício 1
+
+### O código faz o seguinte:
 1. Cria o servidor HTTP na porta 8080. 
 2. Cria a rota /products. 
 3. Dentro da rota:
@@ -12,8 +14,6 @@
 
 ### Por que é preciso criar um servidor HTTP no código? O que é um servidor HTTP?
 
-**O que é um servidor HTTP?**
-
 Um servidor HTTP é um programa que:
 
 1. fica “rodando em segundo plano”
@@ -21,7 +21,7 @@ Um servidor HTTP é um programa que:
 3. recebe pedidos (requests) de clientes (browser, Postman, frontend)
 4. devolve respostas (responses), geralmente em JSON, HTML etc.
 
-**O que acontece quando você acessa `/products`**?
+### O que acontece quando você acessa `/products`?
 
 Quando você abre no navegador http://localhost:8080/products o navegador envia uma requisição HTTP: `GET /products`.
 
@@ -34,7 +34,7 @@ Seu servidor Java recebe essa requisição e seu código executa a seguinte lóg
 { "id": 1, "title": "iPhone", "price": 500 }
 ]`
 
-**Por que isso é necessário neste exercício?**
+### Por que isso é necessário neste exercício?*
 
 Porque o objetivo é simular uma API REST, ou seja:
 
@@ -47,7 +47,7 @@ Sem servidor HTTP:
 1. você só teria um programa que roda e imprime no console
 2. ninguém conseguiria acessar via navegador ou frontend
 
-**Analogia simples**
+### Analogia simples
 
 Pense assim:
 
@@ -60,7 +60,7 @@ Pense assim:
 
 Sem o restaurante (servidor), não existe como fazer pedidos.
 
-**Neste caso (Java puro)**
+### Neste caso (Java puro)
 
 Está sendo usando:
 
@@ -68,7 +68,7 @@ Está sendo usando:
 `
 Isso cria um mini servidor HTTP embutido no Java, sem precisar de Spring ou Tomcat.
 
-**Resumo**:
+### Resumo:
 
 Você cria um servidor HTTP porque:
 
@@ -109,3 +109,73 @@ Se você acessa no navegador http://localhost:8080/products o servidor faz o seg
 2. Procura uma rota com esse caminho
 3. Executa o código associado
 4. Retorna uma resposta (geralmente JSON)
+
+## Exercício 2 
+
+### O código faz o seguinte:
+
+Ele pega uma lista de produtos vinda da API e cria uma nova lista com apenas 3 campos:
+
+- title
+- price
+- category
+
+### Linha por linha
+1. Cria um novo array vazio
+`   ArrayNode novoArray = mapper.createArrayNode();
+`(Cria uma lista JSON vazia, tipo: `[ ]`)
+2. Percorre todos os produtos
+   `for (JsonNode produto : produtosNode)`
+Aqui você está fazendo um loop em cada produto da API.
+
+Exemplo:
+
+`[
+{ "title": "iPhone", "price": 500, "category": "phone", "brand": "Apple" },
+{ "title": "TV", "price": 800, "category": "electronics", "brand": "Samsung" }
+]`
+3. Cria um novo objeto vazio
+   `ObjectNode novoProduto = mapper.createObjectNode();` (cria um JSON vazio para montar um novo produto: `{ }`)
+4. Copia apenas os campos desejados
+`   novoProduto.put("title", produto.get("title").asText());
+`
+Pega o title do produto original e coloca no novo objeto.
+Mesma coisa para:
+
+`novoProduto.put("price", produto.get("price").asDouble());
+novoProduto.put("category", produto.get("category").asText());`
+
+5. Adiciona o novo produto na lista
+   `novoArray.add(novoProduto);`
+Agora ele coloca esse novo objeto dentro do array final.
+
+### Resultado final
+
+No fim, você transforma isso:
+
+`[
+{
+"id": 1,
+"title": "iPhone",
+"price": 500,
+"category": "smartphones",
+"brand": "Apple"
+...
+}
+]`
+
+Em isso:
+
+`[
+{
+"title": "iPhone",
+"price": 500,
+"category": "smartphones"
+}
+]`
+
+### Resumo simples
+
+Esse código faz:
+
+“pegar uma lista de produtos e criar uma nova lista só com os campos que me interessam”
